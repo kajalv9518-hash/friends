@@ -1,0 +1,475 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>New Year Golden Surprise 2027</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: radial-gradient(ellipse at top, #30200a, #080808 65%);
+    color: #fff;
+    font-family: Georgia, serif;
+    overflow-x: hidden;
+    text-align: center;
+}
+
+.stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.star {
+    position: absolute;
+    color: #e6b84b;
+    animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+    from { opacity: .2; transform: scale(.7); }
+    to { opacity: 1; transform: scale(1.4); }
+}
+
+main {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+}
+
+.screen {
+    display: none;
+    width: 100%;
+    max-width: 650px;
+    animation: appear 1s ease;
+}
+
+.screen.active {
+    display: block;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.small-title {
+    color: #d9ae55;
+    letter-spacing: 6px;
+    font-size: 12px;
+    margin-bottom: 22px;
+}
+
+h1 {
+    color: #f4d17d;
+    font-size: clamp(42px, 9vw, 76px);
+    text-shadow: 0 0 25px #bd862b;
+    margin-bottom: 20px;
+}
+
+p {
+    color: #c7bda9;
+    line-height: 1.8;
+    font-size: 16px;
+}
+
+button {
+    background: linear-gradient(135deg, #f7dc91, #b77c20);
+    color: #170e02;
+    border: 1px solid #f9df9a;
+    padding: 14px 30px;
+    border-radius: 30px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 30px;
+    box-shadow: 0 0 20px #bd862b66;
+    transition: .3s;
+}
+
+button:hover {
+    transform: scale(1.06);
+    box-shadow: 0 0 35px #e5bd60;
+}
+
+.gift {
+    font-size: 110px;
+    margin: 30px 0;
+    animation: float 2s infinite ease-in-out;
+}
+
+@keyframes float {
+    50% { transform: translateY(-15px); }
+}
+
+.cards {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.card {
+    border: 1px solid #b98b39;
+    background: #17120b;
+    border-radius: 15px;
+    padding: 25px 20px;
+    min-width: 145px;
+    flex: 1;
+    color: #f2cf79;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.card:hover {
+    background: #38270e;
+    transform: translateY(-5px);
+}
+
+.card span {
+    display: block;
+    font-size: 38px;
+    margin-bottom: 12px;
+}
+
+.message-box {
+    border: 1px solid #bd913e;
+    background: #17120be8;
+    border-radius: 18px;
+    padding: 35px 22px;
+    margin-top: 25px;
+    box-shadow: 0 0 30px #bd862b33;
+}
+
+.message-box h2 {
+    color: #e8c574;
+    margin-bottom: 20px;
+}
+
+#message {
+    min-height: 85px;
+    font-size: 19px;
+    color: #f1e4c7;
+}
+
+footer {
+    color: #8e7950;
+    font-size: 12px;
+    margin-top: 45px;
+}
+
+#confetti {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 5;
+}
+
+.confetti-piece {
+    position: absolute;
+    top: -15px;
+    animation: fall 4s linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(700deg);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars" id="stars"></div>
+<div id="confetti"></div>
+
+<main>
+
+<!-- SCREEN 1 -->
+
+<section class="screen active" id="screen1">
+
+<div class="small-title">A LITTLE MAGIC FOR YOU</div>
+
+<h1>Happy New Year</h1>
+
+<h1>2027</h1>
+
+<p>
+A new year, a new beginning,<br>
+and a little surprise waiting for you.
+</p>
+
+<button onclick="showScreen(2)">
+ENTER THE MAGIC ✨
+</button>
+
+<footer>MADE WITH LOVE • NEW YEAR 2027</footer>
+
+</section>
+
+
+<!-- SCREEN 2 -->
+
+<section class="screen" id="screen2">
+
+<div class="small-title">SOMETHING SPECIAL IS WAITING</div>
+
+<h1>Your Gift</h1>
+
+<div class="gift">🎁</div>
+
+<p>
+There is a little surprise inside this golden box.
+</p>
+
+<button onclick="showScreen(3)">
+OPEN MY SURPRISE
+</button>
+
+</section>
+
+
+<!-- SCREEN 3 -->
+
+<section class="screen" id="screen3">
+
+<div class="small-title">CHOOSE YOUR SPECIAL PERSON</div>
+
+<h1>For You ❤️</h1>
+
+<p>Who deserves a beautiful New Year wish?</p>
+
+<div class="cards">
+
+<div class="card" onclick="openCategory('friend')">
+<span>👫</span>
+Friends
+</div>
+
+
+
+</section>
+
+
+<!-- SCREEN 4 -->
+
+<section class="screen" id="screen4">
+
+<div class="small-title">A GOLDEN MESSAGE FOR YOU</div>
+
+<h1 id="categoryTitle">Dear Friend</h1>
+
+<div class="message-box">
+
+<h2 id="messageHeading">A Little Wish ✨</h2>
+
+<p id="message"></p>
+
+</div>
+
+<p id="counter" style="margin-top:20px;"></p>
+
+<button id="nextButton" onclick="nextMessage()">
+NEXT SURPRISE →
+</button>
+
+</section>
+
+
+<!-- SCREEN 5 -->
+
+<section class="screen" id="screen5">
+
+<div class="small-title">ONE LAST THING...</div>
+
+<h1>Thank You! ✨</h1>
+
+<div class="gift">💝</div>
+
+<p>
+May your 2027 be filled with happiness,<br>
+beautiful memories, success and endless smiles.
+<br><br>
+Keep shining. Keep smiling.
+</p>
+
+<h1 style="font-size:35px;margin-top:25px;">
+HAPPY NEW YEAR!
+</h1>
+
+<button onclick="showScreen(1)">
+REPLAY SURPRISE ↻
+</button>
+
+</section>
+
+</main>
+
+
+<script>
+
+// CREATE STARS
+
+for (let i = 0; i < 70; i++) {
+
+    let star = document.createElement("span");
+
+    star.className = "star";
+    star.innerHTML = "✦";
+
+    star.style.left = Math.random() * 100 + "%";
+    star.style.top = Math.random() * 100 + "%";
+    star.style.animationDelay = Math.random() * 3 + "s";
+    star.style.fontSize = (8 + Math.random() * 12) + "px";
+
+    document.getElementById("stars").appendChild(star);
+}
+
+
+// SCREEN NAVIGATION
+
+function showScreen(number) {
+
+    document.querySelectorAll(".screen").forEach(screen => {
+        screen.classList.remove("active");
+    });
+
+    document.getElementById("screen" + number)
+        .classList.add("active");
+
+    if (number === 5) {
+        fireworks();
+    }
+}
+
+
+// MESSAGES
+
+const messages = {
+
+friend: [
+    "Dear Friend, may this year bring you endless happiness and beautiful memories! ❤️",
+    "Thank you for being a wonderful part of my journey. May our friendship grow stronger!",
+    "May all your dreams come true and every day bring a new reason to smile!",
+    "Cheers to more fun, laughter and unforgettable moments together!",
+    "Happy New Year 2027! Stay happy and keep shining! ✨"
+],
+
+family: [
+    "Dear Family, you are my biggest blessing. May our home always be filled with love and happiness! ❤️",
+    "Wishing everyone good health, peace and countless beautiful moments.",
+    "May we continue making wonderful memories together this year.",
+    "Thank you for always being my strength and support.",
+    "Happy New Year 2027 to my beautiful family! 💛"
+],
+
+bestie: [
+    "Dear Bestie, another year of crazy memories and endless laughter awaits us! 😂",
+    "Thank you for being my favourite person to share all the random things with!",
+    "May your life be filled with success, happiness and everything you dream of.",
+    "No matter what happens, never stop being your amazing self!",
+    "Happy New Year 2027, Bestie! More memories coming soon! 💛"
+]
+
+};
+
+let selectedMessages = [];
+let currentMessage = 0;
+
+
+function openCategory(category) {
+
+    selectedMessages = messages[category];
+    currentMessage = 0;
+
+    const titles = {
+        friend: "Dear Friends 💛",
+        family: "Dear Family 🏡",
+        bestie: "Dear Bestie ✨"
+    };
+
+    document.getElementById("categoryTitle").innerText =
+        titles[category];
+
+    showScreen(4);
+    displayMessage();
+}
+
+
+function displayMessage() {
+
+    document.getElementById("message").innerText =
+        selectedMessages[currentMessage];
+
+    document.getElementById("counter").innerText =
+        "SURPRISE " + (currentMessage + 1) +
+        " OF " + selectedMessages.length;
+
+    document.getElementById("nextButton").innerText =
+        currentMessage === selectedMessages.length - 1
+        ? "FINAL SURPRISE 🎆"
+        : "NEXT SURPRISE →";
+}
+
+
+function nextMessage() {
+
+    if (currentMessage < selectedMessages.length - 1) {
+
+        currentMessage++;
+        displayMessage();
+
+    } else {
+
+        showScreen(5);
+
+    }
+}
+
+
+// GOLDEN FIREWORKS / CONFETTI
+
+function fireworks() {
+
+    const container = document.getElementById("confetti");
+
+    container.innerHTML = "";
+
+    for (let i = 0; i < 100; i++) {
+
+        let piece = document.createElement("span");
+
+        piece.className = "confetti-piece";
+        piece.innerHTML = ["✦", "★", "✧", "●"][i % 4];
+
+        piece.style.left = Math.random() * 100 + "%";
+        piece.style.color = "#e8bd58";
+        piece.style.fontSize = (10 + Math.random() * 18) + "px";
+        piece.style.animationDelay = Math.random() * 2 + "s";
+
+        container.appendChild(piece);
+    }
+}
+
+</script>
+
+</body>
+</html>
